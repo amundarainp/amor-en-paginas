@@ -1,0 +1,8 @@
+{
+  "name": "amor-en-paginas",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "icons:gen": "node scripts/gen-icons.mjs"
+  }
+}
