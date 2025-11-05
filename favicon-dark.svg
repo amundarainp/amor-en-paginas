@@ -1,0 +1,14 @@
+<!-- favicon-dark.svg — versión para MODO OSCURO (icono claro sobre fondo transparente) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <!-- mismo violeta de tu paleta -->
+    <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#f472b6"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" fill="none"/>
+  <!-- trazo claro para que se lea sobre barras oscuras -->
+  <path d="M32 55C12 43 6 33 6 23a11 11 0 0 1 20-6 11 11 0 0 1 20 6c0 10-6 20-14 32z"
+        fill="url(#g)" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+</svg>
