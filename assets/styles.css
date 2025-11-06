@@ -1,86 +1,142 @@
-/* ==== Design tokens ==== */
+/* ===========================================================
+   Amor en páginas · styles.css (modo claro/oscuro listo)
+   - Tokens
+   - Tipografía y layout base
+   - Hero (banner)
+   - Tarjetas / sombras / botones
+   - Formularios y efectos
+   - Utilidades (reveal, mode-toggle, etc.)
+   =========================================================== */
+
+/* -------------------------------
+ * Design tokens
+ * ------------------------------- */
 :root {
   --primary-500: #8b5cf6;
   --primary-600: #7c3aed;
-  --accent-500: #f472b6;
-  --ink-900: #0f172a;
-  --ink-600: #475569;
-  --bg-50: #fff9fb;
-  --bg-900: #0b0f1a;
-  --surface: #ffffff;
-  --surface-2: #0b1324;
+  --accent-500: #f59e0b;
+
+  --ink-900: #0f172a; /* títulos, texto fuerte */
+  --ink-600: #475569; /* texto secundario */
+
+  --bg-50: #fff9fb; /* fondo general */
+  --surface: #ffffff; /* cards / footer / formularios */
+  --surface-2: #f8fafc; /* superficies sutiles */
+
   --ring: rgba(124, 58, 237, 0.35);
   --shadow: 0 10px 25px rgba(17, 17, 26, 0.06),
     0 20px 48px rgba(17, 17, 26, 0.08);
 }
 
 [data-theme="dark"] {
-  --ink-900: #f1f5f9;
+  --ink-900: #e2e8f0;
   --ink-600: #cbd5e1;
+
   --bg-50: #0b0f1a;
   --surface: #12162a;
-  --surface-2: #0b1324;
+  --surface-2: #0f1223;
+
+  --ring: rgba(184, 166, 255, 0.35);
+  --shadow: 0 10px 25px rgba(0, 0, 0, 0.35), 0 20px 48px rgba(0, 0, 0, 0.5);
 }
 
-:root,
-[data-bs-theme="light"] {
-  --bs-body-bg: var(--bg-50);
-  --bs-body-color: var(--ink-900);
-  --bs-card-bg: var(--surface);
-}
-
-/* ==== Base ==== */
+/* -------------------------------
+ * Base
+ * ------------------------------- */
 html {
   scroll-behavior: smooth;
 }
+
 body {
   font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica,
     Arial, "Noto Sans";
-  background: var(--bs-body-bg);
   color: var(--ink-900);
+  background: var(--bg-50);
 }
+
 h1,
 h2,
 h3,
 h4 {
   font-family: "Playfair Display", Georgia, serif;
 }
+
+section {
+  padding: 4rem 0;
+}
+
+/* -------------------------------
+ * Utilidades
+ * ------------------------------- */
 .text-gradient {
-  background: linear-gradient(135deg, var(--primary-500), var(--accent-500));
+  background: linear-gradient(135deg, var(--primary-500), #f472b6);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
+
 .shadow-soft {
   box-shadow: var(--shadow);
 }
+
 .btn-brand {
-  background: linear-gradient(135deg, var(--primary-500), var(--accent-500));
+  background: linear-gradient(135deg, var(--primary-500), #f472b6);
   border: none;
   color: #fff;
 }
-.btn-brand:hover {
-  filter: brightness(0.98);
-  transform: translateY(-1px);
-}
+
 .btn,
 .card,
 .form-control,
 .form-select {
   transition: all 0.25s ease;
 }
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
 .form-control:focus,
 .form-select:focus {
   box-shadow: 0 0 0 0.25rem var(--ring);
   border-color: var(--primary-600);
 }
 
-/* ==== Hero ==== */
-.hero {
+/* Aparecer al hacer scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+  transition: all 0.7s ease;
+}
+
+/* Toggle modo */
+.mode-toggle {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  padding: 0.35rem 0.65rem;
+  color: #fff;
+}
+.mode-toggle:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Imágenes de cards */
+.card-img-top {
+  aspect-ratio: 16/10;
+  object-fit: cover;
+}
+
+/* -------------------------------
+ * Hero (banner con overlay y blur)
+ * ------------------------------- */
+header.hero {
   position: relative;
-  display: grid;
-  place-items: center;
-  min-height: 85dvh;
+  min-height: 70dvh;
   color: #fff;
   overflow: hidden;
   background: radial-gradient(
@@ -97,112 +153,69 @@ h4 {
     url("https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=1600&auto=format&fit=crop")
       center/cover no-repeat;
 }
-.hero::after {
+
+header.hero::after {
   content: "";
   position: absolute;
   inset: 0;
   background: rgba(11, 15, 26, 0.35);
-  pointer-events: none;
 }
+
 .hero-content {
   position: relative;
   z-index: 2;
 }
-nav.navbar {
-  z-index: 3;
-}
-.mode-toggle {
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 999px;
-  padding: 0.35rem 0.65rem;
-  color: #fff;
-}
-.mode-toggle:hover {
-  background: rgba(255, 255, 255, 0.1);
+
+/* -------------------------------
+ * Dark tweaks
+ * ------------------------------- */
+[data-theme="dark"] body {
+  background: #0b0f1a;
 }
 
-/* ==== Objetivo (como la captura) ==== */
-.obj-wrap {
-  background: #0b1220;
-  color: #e2e8f0;
-  padding: 4.5rem 0;
-}
-.obj-title {
-  color: #ffffff;
-  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
-}
-.obj-sub {
-  color: #c9d4e3;
-  max-width: 72ch;
-}
-.obj-pill {
-  background: #111a2c;
-  border: 1px solid #223050;
-  color: #d9e2f1;
-  border-radius: 1rem;
-  padding: 1.25rem 1.35rem;
-  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.35);
-}
-.obj-pill i {
-  font-size: 1.25rem;
-}
-.obj-pill .title {
-  color: #e8effa;
-  font-weight: 700;
-}
-.obj-pill .desc {
-  color: #a6b4cc;
-  margin: 0;
+[data-theme="dark"] header.hero {
+  filter: brightness(0.9) saturate(0.95) contrast(1.05);
 }
 
-/* ==== Cards de ejemplos ==== */
-.card-img-top {
-  aspect-ratio: 16/10;
-  object-fit: cover;
-}
-.card-body {
-  background: #0e1424;
-  color: #e8ecf4;
-}
-.card .btn {
-  border-radius: 999px;
-}
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow);
-}
-
-/* ==== Otros ==== */
-section {
-  padding: 4rem 0;
-}
-footer {
+[data-theme="dark"] .card,
+[data-theme="dark"] footer {
   background: var(--surface);
   color: var(--ink-900);
 }
-.reveal {
-  opacity: 0;
-  transform: translateY(16px);
-}
-.reveal.visible {
-  opacity: 1;
-  transform: none;
-  transition: all 0.7s ease;
-}
 
-/* Dark refinements */
-[data-theme="dark"] .hero::after {
-  background: rgba(0, 0, 0, 0.55);
-}
-[data-theme="dark"] .navbar .nav-link {
-  color: #e2e8f0 !important;
-}
 [data-theme="dark"] .btn-light {
   background: #1f243a;
   color: #e2e8f0;
   border-color: #2a3151;
 }
-[data-theme="dark"] .badge.bg-light {
-  background: #1f243a !important;
-  color: #e2e8f0 !important;
+
+/* -------------------------------
+ * Footer / Form “glass card”
+ * ------------------------------- */
+#lead-form {
+  backdrop-filter: saturate(120%) blur(6px);
+  -webkit-backdrop-filter: saturate(120%) blur(6px);
+}
+
+/* -------------------------------
+ * Pequeños ajustes responsivos
+ * ------------------------------- */
+@media (max-width: 576px) {
+  header.hero {
+    min-height: 60dvh;
+  }
+  section {
+    padding: 3rem 0;
+  }
+}
+
+/* Respeto a usuarios con menos animación */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .card,
+  .btn,
+  .form-control,
+  .form-select {
+    transition: none !important;
+  }
 }

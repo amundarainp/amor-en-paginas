@@ -1,88 +1,146 @@
-// ---- Util: setear favicon según tema ----
-function setFavicon(theme) {
-  const lightHref = "./favicon.svg";
-  const darkHref = "./favicon-dark.svg"; // si no existe, usa el mismo
-  const link = document.getElementById("site-favicon");
-  const mask = document.getElementById("site-mask");
-  if (!link) return;
-  const useDark = theme === "dark";
-  link.href = useDark ? darkHref : lightHref;
-  if (mask) mask.setAttribute("href", useDark ? darkHref : lightHref);
-}
+/* eslint-env browser */
+"use strict";
 
-(function () {
-  const html = document.documentElement;
-  const btn = document.getElementById("modeBtn");
-
-  function applyTheme(theme) {
-    html.dataset.theme = theme;
-    html.setAttribute("data-bs-theme", theme === "dark" ? "dark" : "light");
-    localStorage.setItem("amor_theme", theme);
-    if (btn) {
-      btn.setAttribute("aria-pressed", String(theme === "dark"));
-      btn.innerHTML =
-        theme === "dark"
-          ? '<i class="bi bi-sun-fill me-1"></i><span class="d-none d-md-inline">Claro</span>'
-          : '<i class="bi bi-moon-stars-fill me-1"></i><span class="d-none d-md-inline">Oscuro</span>';
-    }
-    setFavicon(theme);
-  }
-
-  // Tema inicial
-  const saved = localStorage.getItem("amor_theme");
-  const prefersDark =
-    window.matchMedia &&
-    window.matchMedia("(prefers-color-scheme: dark)").matches;
-  applyTheme(saved || (prefersDark ? "dark" : "light"));
-
-  // Toggle tema
-  btn?.addEventListener("click", (ev) => {
-    ev.stopImmediatePropagation();
-    applyTheme(html.dataset.theme === "dark" ? "light" : "dark");
-  });
-
-  // Cambios del SO
-  window
-    .matchMedia("(prefers-color-scheme: dark)")
-    .addEventListener("change", (e) =>
-      applyTheme(e.matches ? "dark" : "light")
-    );
-
-  // Año en footer
-  const y = document.getElementById("year");
-  if (y) y.textContent = new Date().getFullYear();
-
-  // Reveal on scroll
+document.addEventListener("DOMContentLoaded", () => {
+  // =====================================================
+  // 0) Animación de aparición para .reveal
+  // =====================================================
   const io = new IntersectionObserver(
-    (entries) =>
+    (entries) => {
       entries.forEach((e) => {
         if (e.isIntersecting) {
           e.target.classList.add("visible");
           io.unobserve(e.target);
         }
-      }),
-    { threshold: 0.1 }
+      });
+    },
+    { threshold: 0.12 }
   );
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
-  // Form dinámico
-  const canalSel = document.getElementById("canal"),
-    wrapEmail = document.getElementById("wrap-email"),
-    wrapWp = document.getElementById("wrap-whatsapp"),
-    wrapIg = document.getElementById("wrap-instagram"),
-    email = document.getElementById("email"),
-    whatsapp = document.getElementById("whatsapp"),
-    instagram = document.getElementById("instagram"),
-    form = document.getElementById("lead-form");
+  // =====================================================
+  // 1) Toggle claro/oscuro + favicon dinámico
+  // =====================================================
+  const html = document.documentElement;
+  const btnMode = document.getElementById("modeBtn");
+  const linkFavicon = document.getElementById("site-favicon");
+  const linkMask = document.getElementById("site-mask");
 
-  canalSel?.addEventListener("change", () => {
-    [wrapEmail, wrapWp, wrapIg].forEach((el) => (el.hidden = true));
+  const THEME = {
+    LIGHT: "light",
+    DARK: "dark",
+  };
+
+  function setFavicon(theme) {
+    const lightHref = "./favicon.svg";
+    const darkHref = "./favicon-dark.svg"; // si no existe, dejá favicon.svg también
+    const useDark = theme === THEME.DARK;
+    if (linkFavicon) linkFavicon.href = useDark ? darkHref : lightHref;
+    if (linkMask) linkMask.setAttribute("href", useDark ? darkHref : lightHref);
+  }
+
+  function applyTheme(theme) {
+    html.dataset.theme = theme;
+    html.setAttribute("data-bs-theme", theme === THEME.DARK ? "dark" : "light");
+    localStorage.setItem("amor_theme", theme);
+    setFavicon(theme);
+
+    if (btnMode) {
+      btnMode.setAttribute("aria-pressed", String(theme === THEME.DARK));
+      btnMode.innerHTML =
+        theme === THEME.DARK
+          ? '<i class="bi bi-sun-fill me-1"></i><span class="d-none d-md-inline">Claro</span>'
+          : '<i class="bi bi-moon-stars-fill me-1"></i><span class="d-none d-md-inline">Oscuro</span>';
+    }
+  }
+
+  const savedTheme = localStorage.getItem("amor_theme");
+  const prefersDark =
+    window.matchMedia &&
+    window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+  applyTheme(savedTheme || (prefersDark ? THEME.DARK : THEME.LIGHT));
+
+  btnMode?.addEventListener("click", (e) => {
+    e.stopImmediatePropagation();
+    applyTheme(html.dataset.theme === THEME.DARK ? THEME.LIGHT : THEME.DARK);
+  });
+
+  window
+    .matchMedia("(prefers-color-scheme: dark)")
+    .addEventListener("change", (e) =>
+      applyTheme(e.matches ? THEME.DARK : THEME.LIGHT)
+    );
+
+  // =====================================================
+  // 2) Imágenes de las cards (solo locales) + fallback
+  // =====================================================
+  const IMAGE_BY_TITLE = {
+    Aniversario: "./assets/img/aniversario.svg",
+    Cumpleaños: "./assets/img/cumpleanos.svg",
+    Propuesta: "./assets/img/propuesta.svg",
+    Recibida: "./assets/img/recibida.svg",
+    "Madre / Padre": "./assets/img/madre-padre.svg",
+    "Día del amigo": "./assets/img/amigos.svg", // asegurate de que exista
+  };
+
+  const ALT_BY_TITLE = {
+    Aniversario: "Pareja abrazada al atardecer",
+    Cumpleaños: "Fiesta con confeti y luces",
+    Propuesta: "Anillo de compromiso en estuche",
+    Recibida: "Birretes de graduación al aire",
+    "Madre / Padre": "Abrazo padre e hijo",
+    "Día del amigo": "Grupo de amigos celebrando",
+  };
+
+  const PLACEHOLDER = "./assets/img/placeholder.svg";
+
+  document.querySelectorAll("#ejemplos .card").forEach((card) => {
+    const title = card.querySelector("h3")?.textContent?.trim();
+    const img = card.querySelector("img.card-img-top");
+    if (!title || !img) return;
+
+    const src = IMAGE_BY_TITLE[title] ?? PLACEHOLDER;
+
+    // Evita imágenes “rotas”
+    img.onerror = () => {
+      img.src = PLACEHOLDER;
+      img.removeAttribute("srcset");
+    };
+
+    // Pequeño cache-bust para dev
+    const busted = src + (src.includes("?") ? "&" : "?") + "v=" + Date.now();
+    img.src = busted;
+    img.removeAttribute("srcset");
+    img.loading = "eager";
+
+    if (ALT_BY_TITLE[title]) img.alt = ALT_BY_TITLE[title];
+  });
+
+  // =====================================================
+  // 3) Formulario de contacto
+  // =====================================================
+  const canalSel = document.getElementById("canal");
+  const wrapEmail = document.getElementById("wrap-email");
+  const wrapWp = document.getElementById("wrap-whatsapp");
+  const wrapIg = document.getElementById("wrap-instagram");
+  const email = document.getElementById("email");
+  const whatsapp = document.getElementById("whatsapp");
+  const instagram = document.getElementById("instagram");
+  const form = document.getElementById("lead-form");
+
+  function hideAll() {
+    [wrapEmail, wrapWp, wrapIg].forEach((el) => el && (el.hidden = true));
     [email, whatsapp, instagram].forEach((el) => {
       if (el) {
         el.required = false;
         el.value = "";
       }
     });
+  }
+
+  canalSel?.addEventListener("change", () => {
+    hideAll();
     const v = canalSel.value;
     if (v === "email") {
       wrapEmail.hidden = false;
@@ -102,18 +160,21 @@ function setFavicon(theme) {
   });
 
   form?.addEventListener("submit", (ev) => {
-    const canal = canalSel.value;
+    const canal = canalSel?.value || "";
     let ok = form.checkValidity();
+
     if (canal === "email") ok = ok && email.value.includes("@");
     if (canal === "whatsapp")
       ok = ok && /\d{6,}/.test(whatsapp.value.replace(/\D/g, ""));
     if (canal === "instagram") ok = ok && /@?\w{3,}/.test(instagram.value);
+
     if (!ok) {
       ev.preventDefault();
       ev.stopPropagation();
       form.classList.add("was-validated");
       return;
     }
+
     const payload = {
       nombre: form.nombre.value.trim(),
       canal,
@@ -123,39 +184,44 @@ function setFavicon(theme) {
       mensaje: form.mensaje.value.trim(),
       at: new Date().toISOString(),
     };
+
     try {
       const list = JSON.parse(localStorage.getItem("amor_leads") || "[]");
       list.push(payload);
       localStorage.setItem("amor_leads", JSON.stringify(list));
-    } catch (_) {}
+    } catch {}
+
     alert("¡Gracias! Te vamos a contactar enseguida.");
   });
 
-  // ---------- Imágenes temáticas con cache-bust ----------
-  // Si preferís archivos locales, cambiá las URLs por ./assets/cards/*.jpg
-  const thematicImages = [
-    "https://images.unsplash.com/photo-1519222970733-f546218fa6d7?q=80&w=1200&auto=format&fit=crop", // Aniversario
-    "https://images.unsplash.com/photo-1508672019048-805c876b67e2?q=80&w=1200&auto=format&fit=crop", // Cumpleaños
-    "https://images.unsplash.com/photo-1503152394-1970b5a4ac2b?q=80&w=1200&auto=format&fit=crop", // Propuesta
-    "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?q=80&w=1200&auto=format&fit=crop", // Recibida
-    "https://images.unsplash.com/photo-1511895426328-dc8714191300?q=80&w=1200&auto=format&fit=crop", // Madre/Padre
-    "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop", // Amigos
-  ];
-  const alts = [
-    "Pareja abrazada al atardecer",
-    "Fiesta con confeti y luces",
-    "Anillo de compromiso en estuche",
-    "Birretes de graduación al aire",
-    "Abrazo padre e hijo",
-    "Grupo de amigos celebrando",
-  ];
+  // =====================================================
+  // 4) Desregistrar Service Worker y limpiar cachés en dev
+  // =====================================================
+  (async () => {
+    const isLocal =
+      location.hostname === "localhost" || location.hostname === "127.0.0.1";
+    if (!isLocal) return;
 
-  const imgs = document.querySelectorAll("#ejemplos img.card-img-top");
-  imgs.forEach((img, i) => {
-    const bust = Date.now() + "_" + i; // rompe cache siempre
-    img.src = `${thematicImages[i]}&v=${bust}`;
-    img.alt = alts[i] || img.alt;
-    img.decoding = "async";
-    img.referrerPolicy = "no-referrer";
-  });
-})();
+    if ("serviceWorker" in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      for (const r of regs) await r.unregister();
+    }
+    if (window.caches) {
+      const names = await caches.keys();
+      for (const n of names) await caches.delete(n);
+    }
+    // Para evitar confusiones en dev, force cache-busting al navegar
+    document
+      .querySelectorAll('a[href^="./"], a[href^="/"], a[href^="#"]')
+      .forEach((a) => {
+        a.addEventListener("click", (e) => {
+          const href = a.getAttribute("href");
+          if (!href || href.startsWith("#")) return;
+          e.preventDefault();
+          const url = new URL(href, location.href);
+          url.searchParams.set("v", Date.now().toString());
+          location.href = url.toString();
+        });
+      });
+  })();
+});
