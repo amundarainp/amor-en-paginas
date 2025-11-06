@@ -6,7 +6,28 @@
     <title>Amor en páginas · Regalos web inolvidables</title>
     <meta
       name="description"
-      content="Regalá páginas web personalizadas para celebrar a quien más querés: aniversarios, cumpleaños, propuestas, recibidas y más."
+      content="Regalá páginas web personalizadas para celebrar a quien más querés: aniversarios, cumpleaños, propuestas, recibidas, día de la madre/padre, amistades y más."
+    />
+
+    <!-- Evitar cache en dev -->
+    <meta
+      http-equiv="Cache-Control"
+      content="no-cache, no-store, must-revalidate"
+    />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+
+    <!-- Theme color dinámico (claro/oscuro) -->
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="theme-color"
+      content="#fff9fb"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#0b0f1a"
+      media="(prefers-color-scheme: dark)"
     />
 
     <!-- Fuentes -->
@@ -26,255 +47,21 @@
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
       rel="stylesheet"
     />
-    <!-- Favicon + App icons -->
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+    <!-- Estilos globales -->
+    <link rel="stylesheet" href="./assets/styles.css" />
+
+    <!-- Favicon + manifest -->
     <link
-      rel="alternate icon"
-      type="image/png"
-      href="./icons/favicon-32.png"
-      sizes="32x32"
+      id="site-favicon"
+      rel="icon"
+      type="image/svg+xml"
+      href="./favicon.svg"
     />
-    <link
-      rel="alternate icon"
-      type="image/png"
-      href="./icons/favicon-16.png"
-      sizes="16x16"
-    />
-    <link
-      rel="apple-touch-icon"
-      href="./icons/apple-touch-icon.png"
-      sizes="180x180"
-    />
+    <link id="site-mask" rel="mask-icon" href="./favicon.svg" color="#8b5cf6" />
     <link rel="manifest" href="./manifest.webmanifest" />
-
-    <!-- Theme color para barras del navegador (claro/oscuro) -->
-    <meta
-      name="theme-color"
-      content="#ffffff"
-      media="(prefers-color-scheme: light)"
-    />
-    <meta
-      name="theme-color"
-      content="#0b1220"
-      media="(prefers-color-scheme: dark)"
-    />
-
-    <style>
-      /* ============ Tokens ============ */
-      :root {
-        --primary-500: #8b5cf6;
-        --primary-600: #7c3aed;
-        --ink-900: #0f172a;
-        --ink-600: #475569;
-        --bg-50: #fff9fb;
-        --bg-900: #0b0f1a;
-        --surface: #ffffff;
-        --surface-2: #0f1223;
-        --ring: rgba(124, 58, 237, 0.35);
-        --shadow: 0 10px 25px rgba(17, 17, 26, 0.06),
-          0 20px 48px rgba(17, 17, 26, 0.08);
-      }
-      [data-theme="dark"] {
-        --ink-900: #f1f5f9;
-        --ink-600: #cbd5e1;
-        --bg-50: #0b0f1a;
-        --surface: #12162a;
-        --surface-2: #0b1324;
-      }
-      :root,
-      [data-bs-theme="light"] {
-        --bs-body-bg: var(--bg-50);
-        --bs-body-color: var(--ink-900);
-        --bs-card-bg: var(--surface);
-      }
-      [data-bs-theme="dark"] {
-        --bs-body-bg: var(--bg-50);
-        --bs-body-color: var(--ink-900);
-        --bs-card-bg: var(--surface);
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
-      body {
-        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto,
-          Helvetica, Arial, "Noto Sans";
-        background: var(--bs-body-bg);
-        color: var(--ink-900);
-      }
-      h1,
-      h2,
-      h3,
-      h4 {
-        font-family: "Playfair Display", Georgia, serif;
-      }
-      .text-gradient {
-        background: linear-gradient(135deg, var(--primary-500), #f472b6);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-      }
-      .shadow-soft {
-        box-shadow: var(--shadow);
-      }
-      .btn-brand {
-        background: linear-gradient(135deg, var(--primary-500), #f472b6);
-        border: none;
-        color: #fff;
-      }
-      .btn-brand:hover {
-        filter: brightness(0.98);
-        transform: translateY(-1px);
-      }
-      .btn,
-      .card,
-      .form-control,
-      .form-select {
-        transition: all 0.25s ease;
-      }
-      .form-control:focus,
-      .form-select:focus {
-        box-shadow: 0 0 0 0.25rem var(--ring);
-        border-color: var(--primary-600);
-      }
-
-      /* ============ HERO ============ */
-      .hero {
-        position: relative;
-        display: grid;
-        place-items: center;
-        min-height: 85dvh;
-        color: #fff;
-        overflow: hidden;
-        background: radial-gradient(
-            80rem 60rem at 100% -10%,
-            rgba(139, 92, 246, 0.35),
-            transparent 40%
-          ),
-          radial-gradient(
-            60rem 45rem at -10% 100%,
-            rgba(244, 114, 182, 0.35),
-            transparent 40%
-          ),
-          linear-gradient(
-            120deg,
-            rgba(139, 92, 246, 0.55),
-            rgba(244, 114, 182, 0.55)
-          ),
-          url("https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=1600&auto=format&fit=crop")
-            center/cover no-repeat;
-      }
-      .hero::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: rgba(11, 15, 26, 0.35);
-        pointer-events: none;
-      }
-      .hero-content {
-        position: relative;
-        z-index: 2;
-      }
-      nav.navbar {
-        z-index: 3;
-      }
-      .mode-toggle {
-        border: 1px solid rgba(255, 255, 255, 0.35);
-        border-radius: 999px;
-        padding: 0.35rem 0.65rem;
-        color: #fff;
-      }
-      .mode-toggle:hover {
-        background: rgba(255, 255, 255, 0.1);
-      }
-
-      /* ============ OBJETIVO (como la captura) ============ */
-      .obj-wrap {
-        background: #0b1220;
-        color: #e2e8f0;
-        padding: 4.5rem 0;
-      }
-      .obj-title {
-        color: #ffffff;
-        text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
-      }
-      .obj-sub {
-        color: #c9d4e3;
-        max-width: 72ch;
-      }
-      .obj-pill {
-        background: #111a2c;
-        border: 1px solid #223050;
-        color: #d9e2f1;
-        border-radius: 1rem;
-        padding: 1.25rem 1.35rem;
-        box-shadow: 0 8px 24px rgba(2, 6, 23, 0.35);
-      }
-      .obj-pill i {
-        font-size: 1.25rem;
-      }
-      .obj-pill .title {
-        color: #e8effa;
-        font-weight: 700;
-      }
-      .obj-pill .desc {
-        color: #a6b4cc;
-        margin: 0;
-      }
-
-      /* ============ CARDS EJEMPLOS ============ */
-      .card-img-top {
-        aspect-ratio: 16/10;
-        object-fit: cover;
-      }
-      .card-body {
-        background: #0e1424;
-        color: #e8ecf4;
-      }
-      .card .btn {
-        border-radius: 999px;
-      }
-      .card:hover {
-        transform: translateY(-4px);
-        box-shadow: var(--shadow);
-      }
-
-      /* Otros */
-      section {
-        padding: 4rem 0;
-      }
-      footer {
-        background: var(--surface);
-        color: var(--ink-900);
-      }
-      .reveal {
-        opacity: 0;
-        transform: translateY(16px);
-      }
-      .reveal.visible {
-        opacity: 1;
-        transform: none;
-        transition: all 0.7s ease;
-      }
-
-      /* Dark */
-      [data-theme="dark"] .hero::after {
-        background: rgba(0, 0, 0, 0.55);
-      }
-      [data-theme="dark"] .navbar .nav-link {
-        color: #e2e8f0 !important;
-      }
-      [data-theme="dark"] .btn-light {
-        background: #1f243a;
-        color: #e2e8f0;
-        border-color: #2a3151;
-      }
-      [data-theme="dark"] .badge.bg-light {
-        background: #1f243a !important;
-        color: #e2e8f0 !important;
-      }
-    </style>
   </head>
+
   <body>
     <!-- ============ HEADER / HERO ============ -->
     <header class="hero">
@@ -348,10 +135,9 @@
       </div>
     </header>
 
-    <!-- ============ MAIN ============ -->
     <main>
-      <!-- ===== OBJETIVO (como tu captura) ===== -->
-      <section id="objetivo" class="obj-wrap">
+      <!-- ===== OBJETIVO (como la captura) ===== -->
+      <section id="objetivo" class="obj-wrap reveal visible">
         <div class="container">
           <h2 class="display-5 fw-bold obj-title mb-3">Emoción que perdura</h2>
           <p class="obj-sub fs-5 mb-4">
@@ -410,7 +196,7 @@
         </div>
       </section>
 
-      <!-- ===== CARDS EJEMPLOS ===== -->
+      <!-- ===== CARDS EJEMPLOS (con cache-bust garantizado) ===== -->
       <section id="ejemplos" class="reveal">
         <div class="container">
           <div class="d-flex align-items-end justify-content-between mb-3">
@@ -419,14 +205,13 @@
           </div>
 
           <div class="row g-4">
-            <!-- Aniversario (romántico) -->
+            <!-- Aniversario -->
             <div class="col-sm-6 col-lg-4">
               <div class="card h-100 border-0 rounded-4 shadow-soft">
                 <img
                   class="card-img-top"
                   loading="lazy"
                   alt="Pareja abrazada al atardecer"
-                  src="https://images.unsplash.com/photo-1519222970733-f546218fa6d7?q=80&w=1200&auto=format&fit=crop"
                 />
                 <div class="card-body">
                   <h3 class="h5 mb-1">Aniversario</h3>
@@ -436,21 +221,20 @@
                   </p>
                   <a
                     class="btn btn-outline-light"
-                    href="/ejemplos/aniversario.html"
+                    href="./ejemplos/aniversario.html"
                     >Ver ejemplo</a
                   >
                 </div>
               </div>
             </div>
 
-            <!-- Cumpleaños de 15 (moderno) -->
+            <!-- Cumpleaños -->
             <div class="col-sm-6 col-lg-4">
               <div class="card h-100 border-0 rounded-4 shadow-soft">
                 <img
                   class="card-img-top"
                   loading="lazy"
                   alt="Fiesta con confeti y luces"
-                  src="https://images.unsplash.com/photo-1508672019048-805c876b67e2?q=80&w=1200&auto=format&fit=crop"
                 />
                 <div class="card-body">
                   <h3 class="h5 mb-1">Cumpleaños</h3>
@@ -460,21 +244,20 @@
                   </p>
                   <a
                     class="btn btn-outline-light"
-                    href="/ejemplos/cumpleanos.html"
+                    href="./ejemplos/cumpleanos.html"
                     >Ver ejemplo</a
                   >
                 </div>
               </div>
             </div>
 
-            <!-- Propuesta de casamiento (romántico) -->
+            <!-- Propuesta -->
             <div class="col-sm-6 col-lg-4">
               <div class="card h-100 border-0 rounded-4 shadow-soft">
                 <img
                   class="card-img-top"
                   loading="lazy"
                   alt="Anillo de compromiso en estuche"
-                  src="https://images.unsplash.com/photo-1503152394-1970b5a4ac2b?q=80&w=1200&auto=format&fit=crop"
                 />
                 <div class="card-body">
                   <h3 class="h5 mb-1">Propuesta</h3>
@@ -483,21 +266,20 @@
                   </p>
                   <a
                     class="btn btn-outline-light"
-                    href="/ejemplos/propuesta.html"
+                    href="./ejemplos/propuesta.html"
                     >Ver ejemplo</a
                   >
                 </div>
               </div>
             </div>
 
-            <!-- Recibida (graduación, natural) -->
+            <!-- Recibida -->
             <div class="col-sm-6 col-lg-4">
               <div class="card h-100 border-0 rounded-4 shadow-soft">
                 <img
                   class="card-img-top"
                   loading="lazy"
                   alt="Birretes de graduación al aire"
-                  src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?q=80&w=1200&auto=format&fit=crop"
                 />
                 <div class="card-body">
                   <h3 class="h5 mb-1">Recibida</h3>
@@ -506,21 +288,20 @@
                   </p>
                   <a
                     class="btn btn-outline-light"
-                    href="/ejemplos/recibida.html"
+                    href="./ejemplos/recibida.html"
                     >Ver ejemplo</a
                   >
                 </div>
               </div>
             </div>
 
-            <!-- Madre/Padre (familiar, cálido) -->
+            <!-- Madre / Padre -->
             <div class="col-sm-6 col-lg-4">
               <div class="card h-100 border-0 rounded-4 shadow-soft">
                 <img
                   class="card-img-top"
                   loading="lazy"
                   alt="Abrazo padre e hijo"
-                  src="https://images.unsplash.com/photo-1511895426328-dc8714191300?q=80&w=1200&auto=format&fit=crop"
                 />
                 <div class="card-body">
                   <h3 class="h5 mb-1">Madre / Padre</h3>
@@ -529,28 +310,27 @@
                   </p>
                   <a
                     class="btn btn-outline-light"
-                    href="/ejemplos/madre-padre.html"
+                    href="./ejemplos/madre-padre.html"
                     >Ver ejemplo</a
                   >
                 </div>
               </div>
             </div>
 
-            <!-- Día del amigo (grupo/aventura) -->
+            <!-- Día del amigo -->
             <div class="col-sm-6 col-lg-4">
               <div class="card h-100 border-0 rounded-4 shadow-soft">
                 <img
                   class="card-img-top"
                   loading="lazy"
                   alt="Grupo de amigos celebrando"
-                  src="https://images.unsplash.com/photo-1520975418911-38c39fa1cde6?q=80&w=1200&auto=format&fit=crop"
                 />
                 <div class="card-body">
                   <h3 class="h5 mb-1">Día del amigo</h3>
                   <p class="mb-3">
                     Mapa de aventuras, memes internos y álbum colaborativo.
                   </p>
-                  <a class="btn btn-outline-light" href="/ejemplos/amigos.html"
+                  <a class="btn btn-outline-light" href="./ejemplos/amigos.html"
                     >Ver ejemplo</a
                   >
                 </div>
@@ -694,113 +474,21 @@
 
     <!-- ============ SCRIPTS ============ -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./scripts/main.js"></script>
+
+    <!-- No registrar Service Worker en dev (blindaje) -->
     <script>
-      // Toggle de tema
-      (function () {
-        const html = document.documentElement,
-          btn = document.getElementById("modeBtn");
-        function applyTheme(t) {
-          html.dataset.theme = t;
-          html.setAttribute("data-bs-theme", t);
-          localStorage.setItem("amor_theme", t);
-          if (btn)
-            btn.innerHTML =
-              t === "dark"
-                ? '<i class="bi bi-sun-fill me-1"></i><span class="d-none d-md-inline">Claro</span>'
-                : '<i class="bi bi-moon-stars-fill me-1"></i><span class="d-none d-md-inline">Oscuro</span>';
+      (async () => {
+        const isLocal = ["localhost", "127.0.0.1"].includes(location.hostname);
+        if (isLocal && "serviceWorker" in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          for (const r of regs) await r.unregister();
+          if (window.caches) {
+            const names = await caches.keys();
+            for (const n of names) await caches.delete(n);
+          }
+          console.log("SW/caches desactivados en dev");
         }
-        applyTheme(
-          localStorage.getItem("amor_theme") ||
-            (matchMedia("(prefers-color-scheme: dark)").matches
-              ? "dark"
-              : "light")
-        );
-        btn?.addEventListener("click", () =>
-          applyTheme(html.dataset.theme === "dark" ? "light" : "dark")
-        );
-      })();
-
-      // Reveal + formulario
-      (function () {
-        const y = document.getElementById("year");
-        if (y) y.textContent = new Date().getFullYear();
-        const io = new IntersectionObserver(
-          (es) =>
-            es.forEach((e) => {
-              if (e.isIntersecting) {
-                e.target.classList.add("visible");
-                io.unobserve(e.target);
-              }
-            }),
-          { threshold: 0.1 }
-        );
-        document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
-
-        const canalSel = document.getElementById("canal"),
-          wrapEmail = document.getElementById("wrap-email"),
-          wrapWp = document.getElementById("wrap-whatsapp"),
-          wrapIg = document.getElementById("wrap-instagram"),
-          email = document.getElementById("email"),
-          whatsapp = document.getElementById("whatsapp"),
-          instagram = document.getElementById("instagram"),
-          form = document.getElementById("lead-form");
-
-        canalSel?.addEventListener("change", () => {
-          [wrapEmail, wrapWp, wrapIg].forEach((el) => (el.hidden = true));
-          [email, whatsapp, instagram].forEach((el) => {
-            if (el) {
-              el.required = false;
-              el.value = "";
-            }
-          });
-          const v = canalSel.value;
-          if (v === "email") {
-            wrapEmail.hidden = false;
-            email.required = true;
-            email.focus();
-          }
-          if (v === "whatsapp") {
-            wrapWp.hidden = false;
-            whatsapp.required = true;
-            whatsapp.focus();
-          }
-          if (v === "instagram") {
-            wrapIg.hidden = false;
-            instagram.required = true;
-            instagram.focus();
-          }
-        });
-
-        form?.addEventListener("submit", (ev) => {
-          const canal = canalSel.value;
-          let ok = form.checkValidity();
-          if (canal === "email") ok = ok && email.value.includes("@");
-          if (canal === "whatsapp")
-            ok = ok && /\d{6,}/.test(whatsapp.value.replace(/\D/g, ""));
-          if (canal === "instagram")
-            ok = ok && /@?\w{3,}/.test(instagram.value);
-          if (!ok) {
-            ev.preventDefault();
-            ev.stopPropagation();
-            form.classList.add("was-validated");
-            return;
-          }
-          const payload = {
-            nombre: form.nombre.value.trim(),
-            canal,
-            email: email?.value?.trim() || null,
-            whatsapp: whatsapp?.value?.trim() || null,
-            instagram: instagram?.value?.trim() || null,
-            mensaje: form.mensaje.value.trim(),
-            at: new Date().toISOString(),
-          };
-          try {
-            const list = JSON.parse(localStorage.getItem("amor_leads") || "[]");
-            list.push(payload);
-            localStorage.setItem("amor_leads", JSON.stringify(list));
-          } catch (_) {}
-          alert("¡Gracias! Te vamos a contactar enseguida.");
-        });
       })();
     </script>
   </body>

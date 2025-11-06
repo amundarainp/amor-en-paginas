@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es-AR" data-theme="light" data-bs-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cumpleaños · Amor en páginas</title>
+    <meta
+      name="description"
+      content="Ejemplo de landing para cumpleaños: cuenta regresiva, saludos y galería."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link
+      id="site-favicon"
+      rel="icon"
+      type="image/svg+xml"
+      href="../favicon.svg"
+    />
+    <link
+      id="site-mask"
+      rel="mask-icon"
+      href="../favicon.svg"
+      color="#8b5cf6"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="../icons/apple-touch-icon.png"
+    />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="theme-color"
+      content="#fff9fb"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#0b0f1a"
+      media="(prefers-color-scheme: dark)"
+    />
+    <style>
+      :root {
+        --ink: #0f172a;
+        --bg: #fff9fb;
+      }
+      [data-theme="dark"] {
+        --ink: #e2e8f0;
+        --bg: #0b0f1a;
+      }
+      body {
+        font-family: Inter, system-ui;
+        background: var(--bg);
+        color: var(--ink);
+      }
+      h1,
+      h2 {
+        font-family: "Playfair Display", serif;
+      }
+      .hero {
+        min-height: 60dvh;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        position: relative;
+        background: linear-gradient(
+            120deg,
+            rgba(139, 92, 246, 0.5),
+            rgba(244, 114, 182, 0.5)
+          ),
+          url("https://images.unsplash.com/photo-1508672019048-805c876b67e2?q=80&w=1600&auto=format&fit=crop")
+            center/cover;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.35);
+      }
+      .hero > .container {
+        position: relative;
+        z-index: 1;
+      }
+      .section {
+        padding: 3.5rem 0;
+      }
+      .btn-brand {
+        background: linear-gradient(135deg, #8b5cf6, #f472b6);
+        border: none;
+        color: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <nav
+        class="navbar navbar-expand-md navbar-dark bg-transparent position-absolute top-0 start-0 end-0"
+      >
+        <div class="container">
+          <a class="navbar-brand fw-bold" href="../index.backup.html"
+            ><i class="bi bi-heart-fill me-2 text-warning"></i>Amor en
+            páginas</a
+          >
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#nav"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="nav">
+            <ul class="navbar-nav ms-auto gap-2">
+              <li class="nav-item">
+                <a class="nav-link" href="../index.backup.html#ejemplos"
+                  >Ejemplos</a
+                >
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="../index.backup.html#contacto"
+                  >Contacto</a
+                >
+              </li>
+              <li class="nav-item">
+                <button
+                  id="modeBtn"
+                  class="btn btn-sm btn-outline-light"
+                  type="button"
+                >
+                  <i class="bi bi-moon-stars"></i>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+      <div class="container text-center py-5">
+        <span class="badge bg-light text-dark">Ejemplo</span>
+        <h1 class="display-5 fw-bold mt-3">Cumpleaños</h1>
+        <p class="lead">
+          Moderno y festivo: cuenta regresiva, muro de saludos y recuerdos.
+        </p>
+        <div class="d-flex gap-3 justify-content-center mt-3">
+          <a href="../index.backup.html#contacto" class="btn btn-brand btn-lg"
+            ><i class="bi bi-gift-fill me-2"></i>Quiero regalar esto</a
+          >
+          <a href="../index.backup.html#ejemplos" class="btn btn-light btn-lg"
+            ><i class="bi bi-arrow-left me-2"></i>Volver a la landing</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="container">
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="card border-0 shadow h-100">
+                <div class="card-body">
+                  <h3 class="h5">Lo más pedido</h3>
+                  <ul class="mb-0">
+                    <li>Contador regresivo al gran día.</li>
+                    <li>Muro de saludos con fotos y emojis.</li>
+                    <li>Galería de mejores momentos.</li>
+                    <li>Invitación compartible por WhatsApp.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <img
+                class="img-fluid rounded shadow"
+                src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=1200&auto=format&fit=crop"
+                alt="Confeti en el aire"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="py-4 border-top">
+      <div
+        class="container small d-flex flex-column flex-md-row justify-content-between"
+      >
+        <div>© <span id="year"></span> Amor en páginas</div>
+        <div>
+          Hecho con <i class="bi bi-heart-fill text-danger"></i> en Argentina.
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      function setFavicon(t) {
+        const l = document.getElementById("site-favicon"),
+          m = document.getElementById("site-mask");
+        if (!l) return;
+        const d = "../favicon-dark.svg",
+          w = "../favicon.svg";
+        const dark = t === "dark";
+        l.href = dark ? d : w;
+        if (m) m.setAttribute("href", dark ? d : w);
+      }
+      (function () {
+        const h = document.documentElement,
+          b = document.getElementById("modeBtn");
+        function a(t) {
+          h.dataset.theme = t;
+          h.setAttribute("data-bs-theme", t);
+          localStorage.setItem("amor_theme", t);
+          b &&
+            (b.innerHTML =
+              t === "dark"
+                ? '<i class="bi bi-sun"></i>'
+                : '<i class="bi bi-moon-stars"></i>');
+          setFavicon(t);
+        }
+        a(
+          localStorage.getItem("amor_theme") ||
+            (matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light")
+        );
+        b?.addEventListener("click", () =>
+          a(h.dataset.theme === "dark" ? "light" : "dark")
+        );
+        matchMedia("(prefers-color-scheme: dark)").addEventListener(
+          "change",
+          (e) => a(e.matches ? "dark" : "light")
+        );
+        document.getElementById("year").textContent = new Date().getFullYear();
+      })();
+    </script>
+  </body>
+</html>
