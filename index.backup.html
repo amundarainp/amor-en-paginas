@@ -1,34 +1,36 @@
 <!DOCTYPE html>
-<html lang="es-AR" data-theme="light" data-bs-theme="light">
+<html lang="es-AR" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Pre-init de tema para evitar FOUC -->
+    <script>
+      (function () {
+        try {
+          const html = document.documentElement;
+          const saved = localStorage.getItem("amor_theme");
+          const prefersDark =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const theme = saved || (prefersDark ? "dark" : "light");
+          html.setAttribute("data-theme", theme);
+          html.setAttribute(
+            "data-bs-theme",
+            theme === "dark" ? "dark" : "light"
+          );
+        } catch (_) {}
+      })();
+    </script>
+
     <title>Amor en páginas · Regalos web inolvidables</title>
     <meta
       name="description"
-      content="Regalá páginas web personalizadas: aniversarios, cumpleaños, propuestas, recibidas, día de la madre/padre, amistades y más."
+      content="Regalá páginas web personalizadas para esos momentos únicos: aniversarios, cumpleaños, propuestas, recibidas y más."
     />
-
-    <!-- Evitar cache en dev -->
-    <meta
-      http-equiv="Cache-Control"
-      content="no-cache, no-store, must-revalidate"
-    />
-    <meta http-equiv="Pragma" content="no-cache" />
-    <meta http-equiv="Expires" content="0" />
-
-    <!-- Theme color dinámico -->
     <meta name="color-scheme" content="light dark" />
-    <meta
-      name="theme-color"
-      content="#fff9fb"
-      media="(prefers-color-scheme: light)"
-    />
-    <meta
-      name="theme-color"
-      content="#0b0f1a"
-      media="(prefers-color-scheme: dark)"
-    />
+    <meta name="robots" content="index,follow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <!-- Fuentes -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -48,31 +50,39 @@
       rel="stylesheet"
     />
 
-    <!-- Estilos globales -->
+    <!-- Tus estilos (ya corregidos para z-index de hero) -->
     <link rel="stylesheet" href="./assets/styles.css" />
-
-    <!-- Favicon + manifest -->
-    <link
-      id="site-favicon"
-      rel="icon"
-      type="image/svg+xml"
-      href="./favicon.svg"
-    />
-    <link id="site-mask" rel="mask-icon" href="./favicon.svg" color="#8b5cf6" />
-    <link rel="manifest" href="./manifest.webmanifest" />
+    <style>
+      /* Refuerzo anti-overlay: el ::after del hero no intercepta clics */
+      header.hero {
+        isolation: isolate;
+      }
+      header.hero::after {
+        pointer-events: none;
+        z-index: -1;
+      }
+      header.hero nav.navbar {
+        z-index: 10 !important;
+      }
+      .hero-content {
+        z-index: 5;
+        position: relative;
+      }
+    </style>
   </head>
 
   <body>
-    <!-- ============ HEADER / HERO ============ -->
+    <!-- HERO -->
     <header class="hero">
       <nav
         class="navbar navbar-expand-md navbar-dark bg-transparent position-absolute top-0 start-0 end-0"
+        style="z-index: 10"
       >
         <div class="container">
-          <a class="navbar-brand fw-bold" href="#"
-            ><i class="bi bi-heart-fill me-2 text-warning"></i>Amor en
-            páginas</a
-          >
+          <a class="navbar-brand fw-bold" href="#">
+            <i class="bi bi-heart-fill me-2 text-warning"></i>Amor en páginas
+          </a>
+
           <button
             class="navbar-toggler"
             type="button"
@@ -84,6 +94,7 @@
           >
             <span class="navbar-toggler-icon"></span>
           </button>
+
           <div class="collapse navbar-collapse" id="nav">
             <ul class="navbar-nav ms-auto align-items-md-center gap-2">
               <li class="nav-item">
@@ -116,229 +127,276 @@
         <span class="badge bg-light text-dark shadow-soft"
           >Regalá una web como recuerdo</span
         >
-        <h1 class="display-4 mt-3 fw-bold">
+        <h1 class="display-5 mt-3 fw-bold">
           Historias que viven <span class="text-gradient">para siempre</span>
         </h1>
-        <p class="lead mx-auto mt-3">
-          Diseñamos páginas web personalizadas para celebrar a quien más querés:
-          aniversarios, cumpleaños, propuestas, recibidas, día de la
-          madre/padre, amistades y más. Un detalle moderno, emotivo y eterno.
+        <p class="lead mx-auto mt-3" style="max-width: 65ch">
+          Diseñamos páginas web personalizadas para celebrar a quien más querés.
+          Un detalle moderno, emotivo y eterno.
         </p>
         <div class="d-flex gap-3 justify-content-center mt-4">
-          <a href="#contacto" class="btn btn-lg btn-brand shadow-soft"
-            ><i class="bi bi-gift-fill me-2"></i>Quiero regalar una web</a
-          >
+          <a href="#contacto" class="btn btn-lg btn-brand shadow-soft">
+            <i class="bi bi-gift-fill me-2"></i>Quiero regalar una web
+          </a>
           <a href="#ejemplos" class="btn btn-lg btn-light shadow-soft"
-            ><i class="bi bi-images me-2"></i>Ver ejemplos</a
+            >Ver ejemplos</a
           >
         </div>
       </div>
     </header>
 
     <main>
-      <!-- ===== OBJETIVO ===== -->
-      <section id="objetivo" class="obj-wrap reveal visible">
+      <!-- EMOCIÓN QUE PERDURA -->
+      <section id="objetivo" class="reveal">
         <div class="container">
-          <h2 class="display-5 fw-bold obj-title mb-3">Emoción que perdura</h2>
-          <p class="obj-sub fs-5 mb-4">
-            En <strong>Amor en páginas</strong> convertimos momentos en
-            experiencias digitales que emocionan. Regalá una
-            <em>landing</em> única con
-            <strong>fotos, videos, mensajes</strong> y detalles pensados para
-            esa persona o grupo que querés agasajar.
-          </p>
+          <div class="row g-4 align-items-start">
+            <div class="col-lg-12">
+              <h2 class="fw-bold mb-3">Emoción que perdura</h2>
+              <p class="mb-4">
+                En <strong>Amor en páginas</strong> convertimos momentos en
+                experiencias digitales que emocionan. Regalá una
+                <em>landing</em> única con
+                <strong>fotos, videos, mensajes</strong>
+                y detalles pensados para esa persona o grupo que querés
+                agasajar.
+              </p>
+            </div>
 
-          <div class="row gy-3">
             <div class="col-lg-4">
-              <div class="obj-pill h-100">
-                <div class="d-flex align-items-start gap-2 mb-1">
-                  <i class="bi bi-share-fill text-primary"></i
-                  ><span class="title">Listo para compartir</span>
+              <div
+                class="p-3 rounded-4 shadow-soft h-100"
+                style="background: var(--surface)"
+              >
+                <div class="d-flex align-items-start gap-3">
+                  <i class="bi bi-share fs-4 text-primary"></i>
+                  <div>
+                    <div class="fw-semibold">Listo para compartir</div>
+                    <div class="small text-secondary">
+                      Queda online, se comparte fácil y puede actualizarse.
+                    </div>
+                  </div>
                 </div>
-                <p class="desc">
-                  Queda online, se comparte fácil y puede actualizarse.
-                </p>
               </div>
             </div>
+
             <div class="col-lg-4">
-              <div class="obj-pill h-100">
-                <div class="d-flex align-items-start gap-2 mb-1">
-                  <i class="bi bi-cpu-fill text-info"></i
-                  ><span class="title">Diseño + performance</span>
+              <div
+                class="p-3 rounded-4 shadow-soft h-100"
+                style="background: var(--surface)"
+              >
+                <div class="d-flex align-items-start gap-3">
+                  <i class="bi bi-speedometer2 fs-4 text-primary"></i>
+                  <div>
+                    <div class="fw-semibold">Diseño + performance</div>
+                    <div class="small text-secondary">
+                      Rápido, responsive, semántica y accesibilidad.
+                    </div>
+                  </div>
                 </div>
-                <p class="desc">
-                  Rápido, responsive, semántica y accesibilidad.
-                </p>
               </div>
             </div>
+
             <div class="col-lg-4">
-              <div class="obj-pill h-100">
-                <div class="d-flex align-items-start gap-2 mb-1">
-                  <i class="bi bi-stars text-warning"></i
-                  ><span class="title">Detalles que tocan el corazón</span>
+              <div
+                class="p-3 rounded-4 shadow-soft h-100"
+                style="background: var(--surface)"
+              >
+                <div class="d-flex align-items-start gap-3">
+                  <i class="bi bi-stars fs-4 text-warning"></i>
+                  <div>
+                    <div class="fw-semibold">Detalles que tocan el corazón</div>
+                    <div class="small text-secondary">
+                      Animaciones sutiles, tipografías cuidadas y estética
+                      romántica.
+                    </div>
+                  </div>
                 </div>
-                <p class="desc">
-                  Animaciones sutiles, tipografías cuidadas y estética
-                  romántica.
-                </p>
               </div>
             </div>
-            <div class="col-lg-6">
-              <div class="obj-pill h-100">
-                <div class="d-flex align-items-start gap-2 mb-1">
-                  <i class="bi bi-shield-lock-fill text-success"></i
-                  ><span class="title">Privacidad y seguridad</span>
+
+            <div class="col-lg-12">
+              <div
+                class="p-3 rounded-4 shadow-soft mt-3"
+                style="background: var(--surface)"
+              >
+                <div class="d-flex align-items-start gap-3">
+                  <i class="bi bi-shield-lock fs-4 text-primary"></i>
+                  <div>
+                    <div class="fw-semibold">Privacidad y seguridad</div>
+                    <div class="small text-secondary">
+                      Datos protegidos · Link privado opcional.
+                    </div>
+                  </div>
                 </div>
-                <p class="desc">Datos protegidos · Link privado opcional.</p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ===== CARDS EJEMPLOS ===== -->
-      <section id="ejemplos" class="reveal">
+      <!-- EJEMPLOS (con botón Ver página y fotos temáticas restauradas) -->
+      <section id="ejemplos" class="bg-white reveal">
         <div class="container">
-          <div class="d-flex align-items-end justify-content-between mb-3">
-            <h2 class="h1 fw-bold mb-0">Ideas para regalar</h2>
-            <a class="link-primary" href="#contacto">¿Querés algo distinto?</a>
-          </div>
-
+          <h2 class="fw-bold mb-4">Ideas para regalar</h2>
           <div class="row g-4">
-            <!-- Aniversario -->
+            <!-- Cumpleaños -->
             <div class="col-sm-6 col-lg-4">
-              <div class="card h-100 border-0 rounded-4 shadow-soft">
+              <div
+                class="card h-100 shadow-soft border-0 rounded-4"
+                style="background: var(--surface)"
+              >
                 <img
                   class="card-img-top"
+                  alt="Cumpleaños"
                   loading="lazy"
-                  alt="Pareja abrazada al atardecer"
-                  src="./assets/img/placeholder.svg"
+                  src="./assets/img/cumpleanos.svg"
                 />
                 <div class="card-body">
-                  <h3 class="h5 mb-1">Aniversario</h3>
-                  <p class="mb-3">
-                    Timeline de la historia, mensajes de seres queridos, galería
-                    y playlist.
+                  <h3 class="h5">Cumpleaños</h3>
+                  <p class="card-text">
+                    Muro de saludos, fotos favoritas y cuenta regresiva.
                   </p>
                   <a
-                    class="btn btn-outline-light"
-                    href="./ejemplos/aniversario.html"
-                    >Ver ejemplo</a
+                    href="/ejemplos/cumple.html"
+                    class="btn btn-sm btn-brand mt-2"
                   >
+                    <i class="bi bi-box-arrow-up-right me-1"></i> Ver página
+                  </a>
                 </div>
               </div>
             </div>
 
-            <!-- Cumpleaños -->
+            <!-- Aniversario -->
             <div class="col-sm-6 col-lg-4">
-              <div class="card h-100 border-0 rounded-4 shadow-soft">
+              <div
+                class="card h-100 shadow-soft border-0 rounded-4"
+                style="background: var(--surface)"
+              >
                 <img
                   class="card-img-top"
+                  alt="Aniversario"
                   loading="lazy"
-                  alt="Fiesta con confeti y luces"
-                  src="./assets/img/placeholder.svg"
+                  src="./assets/img/aniversario.svg"
                 />
                 <div class="card-body">
-                  <h3 class="h5 mb-1">Cumpleaños</h3>
-                  <p class="mb-3">
-                    Cuenta regresiva, muro de saludos, fotos favoritas y datos
-                    curiosos.
+                  <h3 class="h5">Aniversario</h3>
+                  <p class="card-text">
+                    Línea de tiempo, playlist y momentos inolvidables.
                   </p>
                   <a
-                    class="btn btn-outline-light"
-                    href="./ejemplos/cumpleanos.html"
-                    >Ver ejemplo</a
+                    href="/ejemplos/aniversario.html"
+                    class="btn btn-sm btn-brand mt-2"
                   >
+                    <i class="bi bi-box-arrow-up-right me-1"></i> Ver página
+                  </a>
                 </div>
               </div>
             </div>
 
             <!-- Propuesta -->
             <div class="col-sm-6 col-lg-4">
-              <div class="card h-100 border-0 rounded-4 shadow-soft">
+              <div
+                class="card h-100 shadow-soft border-0 rounded-4"
+                style="background: var(--surface)"
+              >
                 <img
                   class="card-img-top"
+                  alt="Propuesta"
                   loading="lazy"
-                  alt="Anillo de compromiso en estuche"
-                  src="./assets/img/placeholder.svg"
+                  src="./assets/img/propuesta.svg"
                 />
                 <div class="card-body">
-                  <h3 class="h5 mb-1">Propuesta</h3>
-                  <p class="mb-3">
+                  <h3 class="h5">Propuesta</h3>
+                  <p class="card-text">
                     Video sorpresa, carta interactiva y botón “¿Aceptás?”.
                   </p>
                   <a
-                    class="btn btn-outline-light"
-                    href="./ejemplos/propuesta.html"
-                    >Ver ejemplo</a
+                    href="/ejemplos/propuesta.html"
+                    class="btn btn-sm btn-brand mt-2"
                   >
+                    <i class="bi bi-box-arrow-up-right me-1"></i> Ver página
+                  </a>
                 </div>
               </div>
             </div>
 
             <!-- Recibida -->
             <div class="col-sm-6 col-lg-4">
-              <div class="card h-100 border-0 rounded-4 shadow-soft">
+              <div
+                class="card h-100 shadow-soft border-0 rounded-4"
+                style="background: var(--surface)"
+              >
                 <img
                   class="card-img-top"
+                  alt="Recibida"
                   loading="lazy"
-                  alt="Birretes de graduación al aire"
-                  src="./assets/img/placeholder.svg"
+                  src="./assets/img/recibida.svg"
                 />
                 <div class="card-body">
-                  <h3 class="h5 mb-1">Recibida</h3>
-                  <p class="mb-3">
+                  <h3 class="h5">Recibida</h3>
+                  <p class="card-text">
                     Hitos académicos, dedicatorias y descarga de fotos en alta.
                   </p>
                   <a
-                    class="btn btn-outline-light"
-                    href="./ejemplos/recibida.html"
-                    >Ver ejemplo</a
+                    href="/ejemplos/recibida.html"
+                    class="btn btn-sm btn-brand mt-2"
                   >
+                    <i class="bi bi-box-arrow-up-right me-1"></i> Ver página
+                  </a>
                 </div>
               </div>
             </div>
 
             <!-- Madre / Padre -->
             <div class="col-sm-6 col-lg-4">
-              <div class="card h-100 border-0 rounded-4 shadow-soft">
+              <div
+                class="card h-100 shadow-soft border-0 rounded-4"
+                style="background: var(--surface)"
+              >
                 <img
                   class="card-img-top"
+                  alt="Madre / Padre"
                   loading="lazy"
-                  alt="Abrazo padre e hijo"
-                  src="./assets/img/placeholder.svg"
+                  src="./assets/img/madre-padre.svg"
                 />
                 <div class="card-body">
-                  <h3 class="h5 mb-1">Madre / Padre</h3>
-                  <p class="mb-3">
+                  <h3 class="h5">Madre / Padre</h3>
+                  <p class="card-text">
                     Carta ilustrada, fotos de infancia y mensajes de la familia.
                   </p>
                   <a
-                    class="btn btn-outline-light"
-                    href="./ejemplos/madre-padre.html"
-                    >Ver ejemplo</a
+                    href="/ejemplos/padres.html"
+                    class="btn btn-sm btn-brand mt-2"
                   >
+                    <i class="bi bi-box-arrow-up-right me-1"></i> Ver página
+                  </a>
                 </div>
               </div>
             </div>
 
             <!-- Día del amigo -->
             <div class="col-sm-6 col-lg-4">
-              <div class="card h-100 border-0 rounded-4 shadow-soft">
+              <div
+                class="card h-100 shadow-soft border-0 rounded-4"
+                style="background: var(--surface)"
+              >
                 <img
                   class="card-img-top"
+                  alt="Día del amigo"
                   loading="lazy"
-                  alt="Grupo de amigos celebrando"
-                  src="./assets/img/placeholder.svg"
+                  src="./assets/img/dia-amigo.svg"
                 />
                 <div class="card-body">
-                  <h3 class="h5 mb-1">Día del amigo</h3>
-                  <p class="mb-3">
+                  <h3 class="h5">Día del amigo</h3>
+                  <p class="card-text">
                     Mapa de aventuras, memes internos y álbum colaborativo.
                   </p>
-                  <a class="btn btn-outline-light" href="./ejemplos/amigos.html"
-                    >Ver ejemplo</a
+                  <a
+                    href="/ejemplos/amigos.html"
+                    class="btn btn-sm btn-brand mt-2"
                   >
+                    <i class="bi bi-box-arrow-up-right me-1"></i> Ver página
+                  </a>
                 </div>
               </div>
             </div>
@@ -346,8 +404,8 @@
         </div>
       </section>
 
-      <!-- ===== CONTACTO ===== -->
-      <footer id="contacto" class="mt-5 reveal">
+      <!-- CONTACTO -->
+      <footer id="contacto" class="reveal" style="background: var(--surface)">
         <div class="container py-5">
           <div class="row g-4 align-items-start">
             <div class="col-lg-6">
@@ -365,105 +423,77 @@
                   <i class="bi bi-phone me-2"></i>Optimizado para mobile y redes
                 </li>
                 <li class="mb-1">
-                  <i class="bi bi-shield-lock me-2"></i>Datos protegidos • Link
+                  <i class="bi bi-shield-lock me-2"></i>Datos protegidos · Link
                   privado opcional
                 </li>
               </ul>
             </div>
+
             <div class="col-lg-6">
               <form
                 id="lead-form"
                 class="p-4 rounded-4 shadow-soft"
                 style="background: var(--surface)"
-                novalidate
               >
                 <div class="mb-3">
-                  <label for="nombre" class="form-label">Tu nombre</label>
-                  <input
-                    type="text"
-                    class="form-control"
-                    id="nombre"
-                    name="nombre"
-                    required
-                  />
-                  <div class="invalid-feedback">Ingresá tu nombre.</div>
+                  <label class="form-label">Tu nombre</label>
+                  <input class="form-control" name="nombre" required />
                 </div>
                 <div class="mb-3">
-                  <label for="canal" class="form-label"
-                    >¿Cómo preferís que te contactemos?</label
-                  >
-                  <select id="canal" name="canal" class="form-select" required>
+                  <label class="form-label">¿Por dónde te contactamos?</label>
+                  <select id="canal" class="form-select" required>
                     <option value="" selected disabled>Elegí un canal</option>
                     <option value="email">Email</option>
                     <option value="whatsapp">WhatsApp</option>
                     <option value="instagram">Instagram</option>
                   </select>
-                  <div class="invalid-feedback">
-                    Elegí un canal de contacto.
-                  </div>
                 </div>
-                <div class="mb-3" id="wrap-email" hidden>
-                  <label for="email" class="form-label">Email</label>
+                <div id="wrap-email" class="mb-3" hidden>
+                  <label class="form-label">Email</label>
                   <input
+                    id="email"
                     type="email"
                     class="form-control"
-                    id="email"
-                    name="email"
-                    inputmode="email"
+                    placeholder="tu@email.com"
                   />
-                  <div class="invalid-feedback">Ingresá un email válido.</div>
                 </div>
-                <div class="mb-3" id="wrap-whatsapp" hidden>
-                  <label for="whatsapp" class="form-label">WhatsApp</label>
+                <div id="wrap-whatsapp" class="mb-3" hidden>
+                  <label class="form-label">WhatsApp</label>
                   <input
-                    type="tel"
-                    class="form-control"
                     id="whatsapp"
-                    name="whatsapp"
-                    inputmode="tel"
-                    placeholder="Ej: +54 9 11 1234 5678"
-                  />
-                  <div class="invalid-feedback">Ingresá un número válido.</div>
-                </div>
-                <div class="mb-3" id="wrap-instagram" hidden>
-                  <label for="instagram" class="form-label">Instagram</label>
-                  <input
-                    type="text"
                     class="form-control"
+                    placeholder="Ej: +54 9 11 1234-5678"
+                  />
+                </div>
+                <div id="wrap-instagram" class="mb-3" hidden>
+                  <label class="form-label">Instagram</label>
+                  <input
                     id="instagram"
-                    name="instagram"
+                    class="form-control"
                     placeholder="@usuario"
                   />
-                  <div class="invalid-feedback">
-                    Ingresá tu usuario de Instagram.
-                  </div>
                 </div>
                 <div class="mb-3">
-                  <label for="mensaje" class="form-label"
-                    >Contanos brevemente (opcional)</label
-                  >
+                  <label class="form-label">Contanos un poco (opcional)</label>
                   <textarea
                     id="mensaje"
                     name="mensaje"
                     class="form-control"
                     rows="3"
-                    placeholder="A quién va dirigido, ocasión, estilo que te gusta…"
                   ></textarea>
                 </div>
                 <div class="d-grid gap-2">
-                  <button class="btn btn-lg btn-brand" type="submit">
-                    <i class="bi bi-send-fill me-2"></i>Quiero mi propuesta
-                  </button>
-                  <small class="text-secondary"
-                    >*Plazos tentativos según complejidad.</small
-                  >
+                  <button class="btn btn-brand" type="submit">Enviar</button>
                 </div>
+                <p class="small text-secondary mt-3 mb-0">
+                  *Plazos tentativos según complejidad.
+                </p>
               </form>
             </div>
           </div>
-          <hr class="border-secondary-subtle my-4" />
+
           <div
-            class="d-flex flex-column flex-md-row justify-content-between align-items-center py-2 small text-secondary"
+            class="mt-4 d-flex flex-column flex-md-row justify-content-between align-items-center py-2 small text-secondary"
           >
             <div>
               © <span id="year"></span> Amor en páginas. Todos los derechos
@@ -478,25 +508,160 @@
       </footer>
     </main>
 
-    <!-- ============ SCRIPTS ============ -->
+    <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="./scripts/main.js" defer></script>
 
-    <!-- Limpieza de SW/caches en dev + año footer -->
+    <!-- Scripts UX + tema + fallbacks -->
     <script>
-      (async () => {
-        const isLocal = ["localhost", "127.0.0.1"].includes(location.hostname);
-        if (isLocal && "serviceWorker" in navigator) {
-          const regs = await navigator.serviceWorker.getRegistrations();
-          for (const r of regs) await r.unregister();
-          if (window.caches) {
-            const names = await caches.keys();
-            for (const n of names) await caches.delete(n);
-          }
-          console.log("SW/caches desactivados en dev");
-        }
+      (function () {
+        // Año
         const y = document.getElementById("year");
         if (y) y.textContent = new Date().getFullYear();
+
+        // Reveal on scroll
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add("visible");
+                io.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+        document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+        // Toggle de tema
+        const html = document.documentElement;
+        const btn = document.getElementById("modeBtn");
+        function applyTheme(theme) {
+          html.dataset.theme = theme;
+          html.setAttribute(
+            "data-bs-theme",
+            theme === "dark" ? "dark" : "light"
+          );
+          localStorage.setItem("amor_theme", theme);
+          if (btn) {
+            btn.setAttribute("aria-pressed", String(theme === "dark"));
+            btn.innerHTML =
+              theme === "dark"
+                ? '<i class="bi bi-sun-fill me-1"></i><span class="d-none d-md-inline">Claro</span>'
+                : '<i class="bi bi-moon-stars-fill me-1"></i><span class="d-none d-md-inline">Oscuro</span>';
+          }
+        }
+        const saved = localStorage.getItem("amor_theme");
+        const prefersDark =
+          window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches;
+        applyTheme(saved || (prefersDark ? "dark" : "light"));
+        btn?.addEventListener("click", (ev) => {
+          ev.stopImmediatePropagation();
+          applyTheme(html.dataset.theme === "dark" ? "light" : "dark");
+        });
+
+        // Form dinámico + validación mínima
+        const canalSel = document.getElementById("canal");
+        const wrapEmail = document.getElementById("wrap-email");
+        const wrapWp = document.getElementById("wrap-whatsapp");
+        const wrapIg = document.getElementById("wrap-instagram");
+        const email = document.getElementById("email");
+        const whatsapp = document.getElementById("whatsapp");
+        const instagram = document.getElementById("instagram");
+        const form = document.getElementById("lead-form");
+
+        canalSel?.addEventListener("change", () => {
+          [wrapEmail, wrapWp, wrapIg].forEach((el) => (el.hidden = true));
+          [email, whatsapp, instagram].forEach((el) => {
+            if (el) {
+              el.required = false;
+              el.value = "";
+            }
+          });
+          const val = canalSel.value;
+          if (val === "email") {
+            wrapEmail.hidden = false;
+            email.required = true;
+            email.focus();
+          }
+          if (val === "whatsapp") {
+            wrapWp.hidden = false;
+            whatsapp.required = true;
+            whatsapp.focus();
+          }
+          if (val === "instagram") {
+            wrapIg.hidden = false;
+            instagram.required = true;
+            instagram.focus();
+          }
+        });
+
+        form?.addEventListener("submit", (ev) => {
+          const canal = canalSel.value;
+          let ok = form.checkValidity();
+          if (canal === "email") ok = ok && email.value.includes("@");
+          if (canal === "whatsapp")
+            ok = ok && /\d{6,}/.test(whatsapp.value.replace(/\D/g, ""));
+          if (canal === "instagram")
+            ok = ok && /@?\w{3,}/.test(instagram.value);
+          if (!ok) {
+            ev.preventDefault();
+            ev.stopPropagation();
+            form.classList.add("was-validated");
+            return;
+          }
+          const payload = {
+            nombre: form.nombre.value.trim(),
+            canal,
+            email: email?.value?.trim() || null,
+            whatsapp: whatsapp?.value?.trim() || null,
+            instagram: instagram?.value?.trim() || null,
+            mensaje: form.mensaje.value.trim(),
+            at: new Date().toISOString(),
+          };
+          try {
+            const list = JSON.parse(localStorage.getItem("amor_leads") || "[]");
+            list.push(payload);
+            localStorage.setItem("amor_leads", JSON.stringify(list));
+          } catch (_) {}
+          alert("¡Gracias! Te vamos a contactar enseguida.");
+        });
+
+        // Fallback de imágenes (si falla Unsplash)
+        (function () {
+          const pick = (alt) =>
+            "https://source.unsplash.com/1200x800/?" +
+            encodeURIComponent(alt || "amor");
+          document.querySelectorAll("img.card-img-top").forEach((img) => {
+            img.addEventListener(
+              "error",
+              () => {
+                if (img.dataset.fallbackApplied) return;
+                img.dataset.fallbackApplied = "1";
+                const alt = img.getAttribute("alt") || "photo";
+                img.src = pick(alt);
+              },
+              { once: true }
+            );
+          });
+        })();
+
+        // Limpieza de SW viejos (si los hubiera)
+        if ("serviceWorker" in navigator) {
+          window.addEventListener("load", () => {
+            navigator.serviceWorker
+              .getRegistrations()
+              .then((regs) => Promise.all(regs.map((r) => r.unregister())))
+              .then(() =>
+                caches
+                  .keys()
+                  .then((keys) =>
+                    Promise.all(keys.map((k) => caches.delete(k)))
+                  )
+              )
+              .catch(console.error);
+          });
+        }
       })();
     </script>
   </body>

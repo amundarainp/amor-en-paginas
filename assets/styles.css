@@ -60,7 +60,6 @@ h3,
 h4 {
   font-family: "Playfair Display", Georgia, serif;
 }
-
 section {
   padding: 4rem 0;
 }
@@ -74,7 +73,6 @@ section {
   background-clip: text;
   color: transparent;
 }
-
 .shadow-soft {
   box-shadow: var(--shadow);
 }
@@ -91,7 +89,6 @@ section {
 .form-select {
   transition: all 0.25s ease;
 }
-
 .card:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow);
@@ -114,7 +111,7 @@ section {
   transition: all 0.7s ease;
 }
 
-/* Toggle modo */
+/* Toggle modo (en la navbar) */
 .mode-toggle {
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 999px;
@@ -135,7 +132,8 @@ section {
  * Hero (banner con overlay y blur)
  * ------------------------------- */
 header.hero {
-  position: relative;
+  position: relative; /* base */
+  isolation: isolate; /* <<< FIX: crea stacking context propio */
   min-height: 70dvh;
   color: #fff;
   overflow: hidden;
@@ -153,18 +151,22 @@ header.hero {
     url("https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=1600&auto=format&fit=crop")
       center/cover no-repeat;
 }
-
 header.hero::after {
   content: "";
   position: absolute;
   inset: 0;
   background: rgba(11, 15, 26, 0.35);
+  z-index: 0; /* <<< FIX: atrás del contenido */
+  pointer-events: none; /* <<< FIX: no intercepta clics */
 }
-
+header.hero nav.navbar {
+  position: absolute;
+  z-index: 10 !important; /* <<< FIX: por encima */
+}
 .hero-content {
   position: relative;
-  z-index: 2;
-}
+  z-index: 5;
+} /* <<< FIX: sobre el overlay */
 
 /* -------------------------------
  * Dark tweaks
@@ -172,17 +174,14 @@ header.hero::after {
 [data-theme="dark"] body {
   background: #0b0f1a;
 }
-
 [data-theme="dark"] header.hero {
   filter: brightness(0.9) saturate(0.95) contrast(1.05);
 }
-
 [data-theme="dark"] .card,
 [data-theme="dark"] footer {
   background: var(--surface);
   color: var(--ink-900);
 }
-
 [data-theme="dark"] .btn-light {
   background: #1f243a;
   color: #e2e8f0;
@@ -209,7 +208,7 @@ header.hero::after {
   }
 }
 
-/* Respeto a usuarios con menos animación */
+/* Respecto a reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   .reveal,
   .card,
