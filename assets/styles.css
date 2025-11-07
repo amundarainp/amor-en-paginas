@@ -217,4 +217,123 @@ header.hero nav.navbar {
   .form-select {
     transition: none !important;
   }
+  /* A11y */
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Contenedor del logotipo en la navbar */
+  .brand-logo img {
+    display: block;
+    height: 40px; /* altura controlada; no deforma el header */
+    width: auto;
+  }
+
+  /* En >= md, un pelín más grande si querés */
+  @media (min-width: 768px) {
+    .brand-logo img {
+      height: 44px;
+    }
+  }
+
+  /* Modo oscuro: leve halo para contraste en fondos complejos del hero */
+  [data-theme="dark"] .brand-logo img {
+    filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.35));
+  }
+
+  /* Si el header pasa a fondo sólido claro (fuera del hero), quitamos halo */
+  header:not(.hero) .brand-logo img {
+    filter: none;
+  }
+  /* ======= Integración de logo ======= */
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .brand-logo img {
+    display: block;
+    height: 40px; /* Ajustá 40–44px si lo querés más grande */
+    width: auto;
+  }
+
+  @media (min-width: 768px) {
+    .brand-logo img {
+      height: 44px;
+    }
+  }
+
+  /* Contraste sutil en modo oscuro sobre hero */
+  [data-theme="dark"] .brand-logo img {
+    filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.35));
+  }
+
+  /* ======= Logo en footer ======= */
+  .footer-logo img {
+    display: block;
+    height: 24px;
+    width: auto;
+    opacity: 0.95;
+  }
+
+  [data-theme="dark"] .footer-logo img {
+    filter: drop-shadow(0 0 4px rgba(255, 215, 0, 0.45));
+  }
+  /* A11y */
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* ======= Logo navbar (horizontal) ======= */
+  .brand-logo img {
+    display: block;
+    height: 44px; /* podés subir a 48 si te gusta más grande */
+    width: auto;
+  }
+
+  @media (max-width: 360px) {
+    .brand-logo img {
+      height: 40px;
+    }
+  }
+
+  /* Sutil realce en modo oscuro sobre el hero */
+  [data-theme="dark"] .brand-logo img {
+    filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.35));
+  }
+
+  /* ======= Logo en footer ======= */
+  .footer-logo img {
+    display: block;
+    height: 24px;
+    width: auto;
+    opacity: 0.95;
+  }
+
+  [data-theme="dark"] .footer-logo img {
+    filter: drop-shadow(0 0 4px rgba(255, 215, 0, 0.45));
+  }
 }

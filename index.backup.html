@@ -30,7 +30,40 @@
     />
     <meta name="color-scheme" content="light dark" />
     <meta name="robots" content="index,follow" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Favicons (dejamos tu configuración actual) -->
+    <link rel="icon" href="./assets/favicon_multi.ico" type="image/x-icon" />
+    <link rel="icon" sizes="32x32" href="./assets/512.png" />
+    <link rel="apple-touch-icon" href="./assets/180.png" />
+
+    <!-- Open Graph / Twitter -->
+    <meta
+      property="og:title"
+      content="Amor en páginas — un regalo que emociona"
+    />
+    <meta
+      property="og:description"
+      content="Landing personalizada para aniversarios, cumpleaños, propuestas y más. Un recuerdo para siempre."
+    />
+    <meta property="og:image" content="./assets/512.png" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://amundarainp.github.io/amor-en-paginas/"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Amor en páginas — un regalo que emociona"
+    />
+    <meta
+      name="twitter:description"
+      content="Diseñamos páginas web personalizadas para celebrar a quien más querés."
+    />
+    <meta name="twitter:image" content="./assets/512.png" />
+
+    <!-- Preload del SVG para mejorar LCP del isotipo -->
+    <link rel="preload" as="image" href="./assets/logo-vector.svg" />
 
     <!-- Fuentes -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -50,7 +83,7 @@
       rel="stylesheet"
     />
 
-    <!-- Tus estilos (ya corregidos para z-index de hero) -->
+    <!-- Tus estilos -->
     <link rel="stylesheet" href="./assets/styles.css" />
     <style>
       /* Refuerzo anti-overlay: el ::after del hero no intercepta clics */
@@ -79,8 +112,25 @@
         style="z-index: 10"
       >
         <div class="container">
-          <a class="navbar-brand fw-bold" href="#">
-            <i class="bi bi-heart-fill me-2 text-warning"></i>Amor en páginas
+          <!-- Marca con LOGO HORIZONTAL -->
+          <a
+            class="navbar-brand d-inline-flex align-items-center gap-2"
+            href="#"
+            aria-label="Ir al inicio — Amor en páginas"
+          >
+            <picture class="brand-logo">
+              <!-- Si luego renombrás el archivo a 'logo-horizontal.png', cambiá solo la línea de abajo -->
+              <img
+                src="./assets/Fondo%20transparente%20horizontal.png"
+                alt="Amor en páginas — logo"
+                width="220"
+                height="44"
+                decoding="async"
+                fetchpriority="high"
+                style="aspect-ratio: 5 / 1"
+              />
+            </picture>
+            <span class="visually-hidden">Amor en páginas</span>
           </a>
 
           <button
@@ -234,7 +284,7 @@
         </div>
       </section>
 
-      <!-- EJEMPLOS (con botón Ver página y fotos temáticas restauradas) -->
+      <!-- EJEMPLOS -->
       <section id="ejemplos" class="bg-white reveal">
         <div class="container">
           <h2 class="fw-bold mb-4">Ideas para regalar</h2>
@@ -492,12 +542,27 @@
             </div>
           </div>
 
+          <!-- Barra inferior con logo en el footer -->
           <div
             class="mt-4 d-flex flex-column flex-md-row justify-content-between align-items-center py-2 small text-secondary"
           >
-            <div>
-              © <span id="year"></span> Amor en páginas. Todos los derechos
-              reservados.
+            <div class="d-flex align-items-center gap-2">
+              <picture class="footer-logo">
+                <source
+                  srcset="./assets/logo-vector.svg"
+                  type="image/svg+xml"
+                />
+                <img
+                  src="./assets/180.png"
+                  alt="Amor en páginas — logo"
+                  width="24"
+                  height="24"
+                />
+              </picture>
+              <span
+                >© <span id="year"></span> Amor en páginas. Todos los derechos
+                reservados.</span
+              >
             </div>
             <div class="mt-2 mt-md-0">
               Hecho con <i class="bi bi-heart-fill text-danger"></i> en
@@ -646,7 +711,7 @@
           });
         })();
 
-        // Limpieza de SW viejos (si los hubiera)
+        // Limpieza de SW viejos
         if ("serviceWorker" in navigator) {
           window.addEventListener("load", () => {
             navigator.serviceWorker
